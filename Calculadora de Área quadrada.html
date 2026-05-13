@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <title>Calculadora de Área</title>
+</head>
+<body>
+
+  <h2>Calculadora de Área</h2>
+
+  <input type="number" id="base" placeholder="Base">
+  <input type="number" id="altura" placeholder="Altura">
+
+  <button onclick="calcularArea()">Calcular Área</button>
+
+  <div id="resultado"></div>
+
+  <br><br>
+
+  <button onclick="testeUnitario()">Executar Teste Unitário</button>
+  <button onclick="testeComponente()">Executar Teste de Componente</button>
+
+  <div id="resultado-testes"></div>
+
+  <script>
+    function calcularArea() {
+      var base = document.getElementById('base').value;
+      var altura = document.getElementById('altura').value;
+      var area = base * altura;
+      document.getElementById('resultado').innerHTML = 'Área: ' + area;
+    }
+
+    function calcular(base, altura) {
+      return base * altura;
+    }
+
+    function testeUnitario() {
+      var resultado = '';
+      var area = calcular(5, 3);
+      if (area === 15) {
+        resultado += 'Teste unitário: PASSOU - calcular(5, 3) retornou 15 ✓<br>';
+      } else {
+        resultado += 'Teste unitário: FALHOU - esperado 15, recebeu ' + area + ' ✗<br>';
+      }
+      document.getElementById('resultado-testes').innerHTML = resultado;
+    }
+
+    function testeComponente() {
+      var resultado = '';
+
+      var inputBase = document.getElementById('base');
+      if (inputBase) {
+        resultado += 'Teste de componente: PASSOU - input de base existe na página ✓<br>';
+      } else {
+        resultado += 'Teste de componente: FALHOU - input de base não encontrado ✗<br>';
+      }
+
+      var inputAltura = document.getElementById('altura');
+      if (inputAltura) {
+        resultado += 'Teste de componente: PASSOU - input de altura existe na página ✓<br>';
+      } else {
+        resultado += 'Teste de componente: FALHOU - input de altura não encontrado ✗<br>';
+      }
+
+      var divResultado = document.getElementById('resultado');
+      if (divResultado) {
+        resultado += 'Teste de componente: PASSOU - div de resultado existe na página ✓<br>';
+      } else {
+        resultado += 'Teste de componente: FALHOU - div de resultado não encontrada ✗<br>';
+      }
+
+      document.getElementById('resultado-testes').innerHTML = resultado;
+    }
+  </script>
+
+</body>
+</html>
+
+
+
+
+
+
+
+
+
+
+
